@@ -1,0 +1,90 @@
+<section id="contact" class="px-5 md:px-16 py-12 section-reveal">
+  <div class="section-shell">
+
+    <!-- Section Label -->
+    <div class="flex items-center gap-3 mb-6">
+      <h2 class="text-headline-md text-primary font-bold">Contact Me</h2>
+      <div class="h-px flex-1 bg-surface-variant"></div>
+      <span class="font-mono text-xs text-secondary uppercase tracking-widest">Get In Touch</span>
+    </div>
+
+    <p class="text-body-lg text-on-surface-variant max-w-xl mb-12">
+      Feel free to reach out through socials or the form below — I usually respond within a day or two.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
+
+      <!-- Socials -->
+      <div class="md:col-span-4">
+        <div class="border border-surface-variant bg-surface-container-lowest shadow-sm h-full">
+          <div class="font-mono text-xs uppercase tracking-widest text-primary font-bold px-6 pt-6 pb-4 border-b border-surface-variant">
+            Reach Me Directly
+          </div>
+          <div class="p-4 space-y-2">
+            <a *ngFor="let link of contactLinks"
+               [href]="link.href" target="_blank" rel="noopener"
+               class="flex items-center gap-4 px-3 py-3 hover:bg-surface-container transition-colors group rounded-sm">
+              <span class="flex items-center justify-center w-10 h-10 shrink-0 border border-surface-variant bg-surface text-secondary group-hover:text-primary group-hover:border-primary transition-colors">
+                <span class="material-symbols-outlined text-lg">{{ link.icon }}</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-secondary mb-0.5">{{ link.label }}</span>
+                <span class="text-body-sm text-primary font-medium truncate group-hover:underline underline-offset-2">{{ link.display }}</span>
+              </div>
+              <span class="material-symbols-outlined text-secondary/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all text-base ml-auto">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="md:col-span-8">
+        <div class="border border-surface-variant bg-surface-container-lowest shadow-sm p-6 md:p-8">
+          <div class="flex items-center gap-3 mb-8">
+            <span class="material-symbols-outlined text-primary text-xl">mail</span>
+            <div class="font-mono text-xs uppercase tracking-widest text-primary font-bold">Send a Message</div>
+          </div>
+
+          <form class="space-y-6" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col">
+                <label class="font-mono text-xs uppercase tracking-widest text-secondary mb-2">Full Name</label>
+                <input type="text" name="name" [(ngModel)]="form.name" required
+                       placeholder="Your full name"
+                       class="bg-surface border border-surface-variant focus:outline-none focus:border-primary px-4 py-3 text-body-sm text-on-surface placeholder-on-surface-variant/50 transition-colors">
+              </div>
+              <div class="flex flex-col">
+                <label class="font-mono text-xs uppercase tracking-widest text-secondary mb-2">Email Address</label>
+                <input type="email" name="email" [(ngModel)]="form.email" required
+                       placeholder="Your email address"
+                       class="bg-surface border border-surface-variant focus:outline-none focus:border-primary px-4 py-3 text-body-sm text-on-surface placeholder-on-surface-variant/50 transition-colors">
+              </div>
+            </div>
+
+            <div class="flex flex-col">
+              <label class="font-mono text-xs uppercase tracking-widest text-secondary mb-2">Message</label>
+              <textarea name="message" [(ngModel)]="form.message" required rows="5"
+                        placeholder="Type your message here..."
+                        class="bg-surface border border-surface-variant focus:outline-none focus:border-primary px-4 py-3 text-body-sm text-on-surface placeholder-on-surface-variant/50 transition-colors resize-none"></textarea>
+            </div>
+
+            <div class="flex items-center gap-4 pt-2">
+              <button type="submit"
+                      [disabled]="contactForm.invalid"
+                      class="flex items-center gap-2 px-8 py-3 bg-primary text-on-primary font-mono text-xs uppercase tracking-widest border border-primary hover:bg-transparent hover:text-primary transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary disabled:hover:text-on-primary">
+                Send Message
+                <span class="material-symbols-outlined text-sm">send</span>
+              </button>
+
+              <p *ngIf="sent" class="flex items-center gap-1.5 font-mono text-xs text-secondary uppercase tracking-widest">
+                <span class="material-symbols-outlined text-sm text-primary">check_circle</span>
+                Message sent — I'll be in touch!
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

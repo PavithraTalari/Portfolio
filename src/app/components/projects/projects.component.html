@@ -1,0 +1,59 @@
+<section id="projects" class="px-5 md:px-16 py-12 section-reveal">
+  <div class="section-shell">
+
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-10">
+      <h2 class="text-headline-md text-primary font-bold">Project Archive</h2>
+      <div class="h-px flex-1 bg-surface-variant"></div>
+      <span class="font-mono text-xs text-secondary uppercase tracking-widest">Featured Work</span>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let p of projects; let i = index"
+           class="border border-surface-variant bg-surface-container-lowest flex flex-col group hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-xl">
+        
+        <!-- Thumbnail -->
+        <div class="w-full aspect-video overflow-hidden border-b border-surface-variant relative bg-surface-container">
+          <img [src]="p.image" [alt]="p.name" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-all duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          
+          <!-- Status Badge Hover Overlay -->
+          <div *ngIf="p.status" class="absolute top-4 right-4 bg-surface text-primary border border-surface-variant px-3 py-1 font-mono text-[10px] uppercase tracking-widest shadow-sm shadow-black/10 backdrop-blur-md">
+            {{ p.status }}
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-secondary">0{{ i + 1 }}</span>
+            <div class="flex gap-4">
+              <a *ngIf="p.siteLink" [href]="p.siteLink" target="_blank"
+                 class="font-mono text-[10px] uppercase text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-sm">open_in_new</span> Live
+              </a>
+              <a *ngIf="p.sourceLink" [href]="p.sourceLink" target="_blank"
+                 class="font-mono text-[10px] uppercase text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-sm">code</span> Code
+              </a>
+            </div>
+          </div>
+
+          <h3 class="text-[22px] font-bold text-primary mb-3 leading-tight">{{ p.name }}</h3>
+          <p class="text-body-sm text-on-surface-variant flex-1 mb-6 leading-relaxed">{{ p.description }}</p>
+
+          <!-- Tech tags -->
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span *ngFor="let tag of p.tags; let i = index"
+                  [class]="'inline-flex items-center px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] ' + getTagColor(i)">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+</section>

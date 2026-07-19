@@ -1,0 +1,64 @@
+<section id="home" class="min-h-screen px-5 md:px-16 pt-32 pb-12 flex items-center">
+  <div class="section-shell grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+
+    <!-- Left Content -->
+    <div class="md:col-span-7 z-10 relative">
+      <!-- Eyebrow label -->
+      <div class="flex items-center gap-2 mb-6 fade-up fade-up-1 opacity-0">
+        <span class="w-10 h-px bg-primary"></span>
+        <span class="font-mono text-xs uppercase tracking-widest text-secondary">Software Engineer &amp; Developer</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="text-display-lg-mobile md:text-display-lg text-primary leading-tight mb-6 fade-up fade-up-2 opacity-0 font-bold">
+        Hi, I'm Talari<br class="hidden md:block"> Pavithra.
+      </h1>
+
+      <!-- Typewriter -->
+      <div class="flex items-center gap-2 mb-6 fade-up fade-up-2 opacity-0">
+        <span class="font-mono text-xs uppercase tracking-widest text-secondary">I'm a</span>
+        <span id="typewriter-text" class="font-mono text-sm font-bold text-primary uppercase tracking-widest"></span>
+        <span class="cursor-blink text-primary font-bold">|</span>
+      </div>
+
+      <!-- Bio -->
+      <p class="text-body-lg text-on-surface-variant max-w-xl mb-10 fade-up fade-up-3 opacity-0 leading-relaxed">
+        A passionate Software Engineer with strong problem-solving skills and a solid background in Python, Java, SQL and JavaScript. In simple words, I am a Developer 😊
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap gap-4 mb-14 fade-up fade-up-4 opacity-0">
+        <a href="#contact"
+           class="px-8 py-4 bg-primary text-on-primary font-mono text-xs uppercase tracking-widest border border-primary hover:bg-transparent hover:text-primary transition-all duration-150 shadow-sm hover:shadow-md">
+          Connect With Me
+        </a>
+        <a href="#projects"
+           class="px-8 py-4 border border-secondary text-primary font-mono text-xs uppercase tracking-widest hover:border-primary hover:bg-surface-variant transition-all duration-150">
+          View Projects
+        </a>
+      </div>
+
+      <!-- Tech pill strip -->
+      <div class="flex flex-wrap gap-2 fade-up fade-up-4 opacity-0">
+        <span *ngFor="let t of techStack; let i = index" [class]="'inline-flex items-center px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ' + getTagColor(i)">{{ t }}</span>
+      </div>
+    </div>
+
+    <!-- Right Content: Profile/Abstract Visual (Mimicking Template 1/2) -->
+    <div class="md:col-span-5 h-[500px] border border-surface-variant p-2 bg-white relative group fade-up fade-up-4 opacity-0">
+      <div class="w-full h-full relative overflow-hidden bg-surface-container">
+        <!-- Developer abstract portrait/image -->
+        <img src="../../../assets/images/pavithra.png" 
+             alt="Developer Workspace" 
+             class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-all duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-30"></div>
+      </div>
+      <!-- Accent labels -->
+      <div class="absolute -bottom-6 -left-6 bg-surface p-4 border border-surface-variant font-mono text-xs uppercase tracking-widest flex flex-col gap-2 shadow-sm">
+        <span class="text-secondary">Location</span>
+        <span class="font-bold">India / Remote</span>
+      </div>
+    </div>
+
+  </div>
+</section>

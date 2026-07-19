@@ -1,1 +1,169 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles */
+
+/* Light Mode (Default) */
+:root {
+  --tw-color-primary: #000000;
+  --tw-color-secondary: #5e5e5e;
+  --tw-color-surface: #f9f9f9;
+  --tw-color-surface-container: #eeeeee;
+  --tw-color-surface-container-low: #f3f3f4;
+  --tw-color-surface-container-lowest: #ffffff;
+  --tw-color-surface-container-high: #e8e8e8;
+  --tw-color-surface-variant: #e2e2e2;
+  --tw-color-on-surface: #1a1c1c;
+  --tw-color-on-surface-variant: #4c4546;
+  --tw-color-on-primary: #ffffff;
+  --scrollbar-track: #f9f9f9;
+  --scrollbar-thumb: #000000;
+}
+
+/* Dark Mode */
+html.dark-mode {
+  --tw-color-primary: #ffffff;
+  --tw-color-secondary: #a0a0a0;
+  --tw-color-surface: #121212;
+  --tw-color-surface-container: #1e1e1e;
+  --tw-color-surface-container-low: #1a1a1a;
+  --tw-color-surface-container-lowest: #0f0f0f;
+  --tw-color-surface-container-high: #282828;
+  --tw-color-surface-variant: #323232;
+  --tw-color-on-surface: #e4e4e4;
+  --tw-color-on-surface-variant: #b0a0a7;
+  --tw-color-on-primary: #000000;
+  --scrollbar-track: #1a1a1a;
+  --scrollbar-thumb: #ffffff;
+  color-scheme: dark;
+}
+
+/* Smooth transitions for theme switching */
+body,
+.bg-surface,
+.bg-surface-container,
+.bg-surface-container-low,
+.bg-surface-container-lowest,
+.text-primary,
+.text-secondary,
+.text-on-surface,
+.text-on-surface-variant,
+.border-surface-variant,
+.border-primary {
+  transition: background-color 150ms ease-in-out, color 150ms ease-in-out, border-color 150ms ease-in-out;
+}
+
+/* Scroll reveal animation for portfolio sections */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.revealed {
+  animation: reveal 0.6s ease-out forwards;
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* Cursor blink animation */
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Shared centered section container */
+.section-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  transition: background 150ms ease-in-out;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  transition: background 150ms ease-in-out;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tw-color-secondary);
+}
+
+/* Selection color in dark mode */
+html.dark-mode ::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+::selection {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+/* Background transition for theme switching */
+html.dark-mode body {
+  background-color: var(--tw-color-surface);
+  color: var(--tw-color-on-surface);
+}
+
+body {
+  background-color: var(--tw-color-surface);
+  color: var(--tw-color-on-surface);
+  transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+
+/* Image grayscale effect for dark mode */
+html.dark-mode img {
+  opacity: 0.8;
+}
+
+/* Focus styles */
+button:focus,
+a:focus {
+  outline: 2px solid var(--tw-color-primary);
+  outline-offset: 2px;
+}
+
+html.dark-mode button:focus,
+html.dark-mode a:focus {
+  outline: 2px solid var(--tw-color-primary);
+}

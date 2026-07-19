@@ -1,0 +1,97 @@
+<section id="certificates" class="px-5 md:px-16 py-12 bg-surface section-reveal">
+  <div class="section-shell">
+
+    <!-- Section Header -->
+    <div class="flex items-center gap-3 mb-10">
+      <h2 class="text-headline-md text-primary font-bold">Certificates</h2>
+      <div class="h-px flex-1 bg-surface-variant"></div>
+      <span class="font-mono text-xs text-secondary uppercase tracking-widest">Credentials</span>
+    </div>
+
+    <!-- Certificate Auto-Scroll Marquee -->
+    <div class="relative overflow-hidden certificate-marquee-wrap">
+      <!-- Edge fade masks -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 z-10 bg-gradient-to-r from-surface to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 z-10 bg-gradient-to-l from-surface to-transparent"></div>
+
+      <div class="flex gap-6 certificate-marquee">
+        <!-- First set -->
+        <a *ngFor="let certificate of certificates; let i = index"
+           [href]="certificate.href"
+           target="_blank"
+           rel="noopener"
+           class="group flex-none w-[280px] md:w-[300px] border border-surface-variant bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+          <div class="relative aspect-[4/3] bg-surface-container overflow-hidden border-b border-surface-variant">
+            <ng-container *ngIf="certificate.type === 'image'; else pdfPreview1">
+              <img [src]="certificate.image"
+                   [alt]="certificate.title + ' certificate'"
+                   class="w-full h-full object-contain p-3 bg-white group-hover:scale-[1.02] transition-transform duration-500">
+            </ng-container>
+            <ng-template #pdfPreview1>
+              <object [data]="certificate.href" type="application/pdf" class="w-full h-full">
+                <div class="w-full h-full flex items-center justify-center bg-surface-container text-secondary text-sm font-bold uppercase tracking-widest">
+                  <span class="material-symbols-outlined text-6xl text-primary opacity-50">picture_as_pdf</span>
+                </div>
+              </object>
+            </ng-template>
+            <div class="absolute top-3 left-3 bg-surface text-primary border border-surface-variant px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest shadow-sm">
+              0{{ i + 1 }}
+            </div>
+            <div class="absolute top-3 right-3 bg-primary text-on-primary px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              View
+            </div>
+          </div>
+
+          <div class="p-4 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-secondary mb-1.5">{{ certificate.credential }}</p>
+              <h3 class="text-base font-bold text-primary leading-tight line-clamp-2">{{ certificate.title }}</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1.5">{{ certificate.issuer }}</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors flex-none">open_in_new</span>
+          </div>
+        </a>
+
+        <!-- Duplicate set for seamless loop -->
+        <a *ngFor="let certificate of certificates; let i = index"
+           [href]="certificate.href"
+           target="_blank"
+           rel="noopener"
+           aria-hidden="true"
+           tabindex="-1"
+           class="group flex-none w-[280px] md:w-[300px] border border-surface-variant bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+          <div class="relative aspect-[4/3] bg-surface-container overflow-hidden border-b border-surface-variant">
+            <ng-container *ngIf="certificate.type === 'image'; else pdfPreview2">
+              <img [src]="certificate.image"
+                   [alt]="certificate.title + ' certificate'"
+                   class="w-full h-full object-contain p-3 bg-white group-hover:scale-[1.02] transition-transform duration-500">
+            </ng-container>
+            <ng-template #pdfPreview2>
+              <object [data]="certificate.href" type="application/pdf" class="w-full h-full">
+                <div class="w-full h-full flex items-center justify-center bg-surface-container text-secondary text-sm font-bold uppercase tracking-widest">
+                  <span class="material-symbols-outlined text-6xl text-primary opacity-50">picture_as_pdf</span>
+                </div>
+              </object>
+            </ng-template>
+            <div class="absolute top-3 left-3 bg-surface text-primary border border-surface-variant px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest shadow-sm">
+              0{{ i + 1 }}
+            </div>
+            <div class="absolute top-3 right-3 bg-primary text-on-primary px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              View
+            </div>
+          </div>
+
+          <div class="p-4 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-secondary mb-1.5">{{ certificate.credential }}</p>
+              <h3 class="text-base font-bold text-primary leading-tight line-clamp-2">{{ certificate.title }}</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1.5">{{ certificate.issuer }}</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors flex-none">open_in_new</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

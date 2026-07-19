@@ -1,0 +1,31 @@
+<section id="experience" class="px-5 md:px-16 py-12 bg-surface section-reveal">
+  <div class="section-shell">
+
+    <!-- Section Label -->
+    <div class="flex items-center gap-3 mb-10">
+      <h2 class="text-headline-md text-primary font-bold">Technical Stack Core Competencies</h2>
+      <div class="h-px flex-1 bg-surface-variant mx-4"></div>
+      <div class="font-mono text-xs text-secondary uppercase tracking-widest">Core Competencies</div>
+    </div>
+
+    <!-- Skills Grid using the modern minimal aesthetic -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      <div *ngFor="let cat of categories" [class]="'p-8 group transition-colors duration-300 ' + cat.bgColor">
+        <!-- Category header -->
+        <h3 [class]="'font-mono text-xs uppercase tracking-widest mb-6 font-bold pb-2 border-b flex justify-between items-center ' + cat.textColor" style="border-bottom-color: currentColor; opacity: 0.3;">
+          {{ cat.title }}
+          <span class="material-symbols-outlined opacity-50 text-base">apps</span>
+        </h3>
+        
+        <!-- Skill list -->
+        <ul class="space-y-4">
+          <li *ngFor="let item of cat.items" class="flex items-center justify-between group/item cursor-default">
+            <span [class]="'text-body-sm group-hover/item:font-semibold transition-colors font-medium ' + cat.textColor">{{ item.name }}</span>
+            <span [class]="'material-symbols-outlined opacity-30 group-hover/item:opacity-100 text-sm transition-all ' + cat.textColor">{{ item.icon }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>

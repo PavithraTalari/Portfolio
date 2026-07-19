@@ -1,0 +1,65 @@
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-5 md:px-16 py-3 max-w-full bg-surface border-b border-surface-variant transition-shadow duration-200"
+     [class.shadow-sm]="scrolled">
+  <!-- Logo -->
+  <a href="#home" class="font-mono text-sm font-bold tracking-widest text-primary uppercase">TP</a>
+
+  <!-- Desktop Nav -->
+  <div class="hidden md:flex items-center gap-8">
+    <a *ngFor="let link of navLinks"
+       [href]="link.href"
+       class="font-mono text-xs uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-100"
+       [class.text-primary]="link.label === activeSection"
+       [class.font-bold]="link.label === activeSection">
+      {{ link.label }}
+    </a>
+  </div>
+
+  <!-- Right Section: Resume + Theme + Hire -->
+  <div class="flex items-center gap-3 md:gap-4">
+    <!-- Download Resume Button -->
+    <button (click)="downloadResume()"
+            class="hidden sm:flex px-3 md:px-4 py-2 border border-secondary text-secondary font-mono text-xs uppercase tracking-widest hover:border-primary hover:text-primary transition-all duration-150 items-center gap-2 active:translate-y-px"
+            title="Download Resume">
+      <span class="material-symbols-outlined text-sm">download</span>
+      <span class="hidden md:inline">Resume</span>
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button (click)="toggleTheme()"
+            class="flex items-center justify-center px-3 md:px-4 py-2 border border-secondary text-secondary hover:border-primary hover:text-primary transition-all duration-150 active:translate-y-px"
+            [title]="isDarkMode ? 'Light Mode' : 'Dark Mode'">
+      <span class="material-symbols-outlined">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</span>
+    </button>
+
+    <!-- Hire Me CTA Button -->
+    <a href="mailto:talarisrinivas201067@gmail.com"
+       class="hidden sm:block px-5 py-2 border border-primary font-mono text-xs uppercase tracking-widest bg-primary text-on-primary hover:bg-transparent hover:text-primary transition-all duration-150 active:translate-y-px">
+      Hire Me
+    </a>
+  </div>
+
+  <!-- Mobile Menu toggle -->
+  <button class="md:hidden text-primary ml-2" (click)="menuOpen = !menuOpen">
+    <span class="material-symbols-outlined">{{ menuOpen ? 'close' : 'menu' }}</span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div *ngIf="menuOpen"
+     class="fixed inset-0 z-40 bg-surface pt-16 flex flex-col items-center justify-center gap-8 md:hidden">
+  <a *ngFor="let link of navLinks"
+     [href]="link.href"
+     class="font-mono text-sm uppercase tracking-widest text-primary"
+     (click)="menuOpen = false">
+    {{ link.label }}
+  </a>
+  <button (click)="downloadResume(); menuOpen = false"
+          class="px-4 py-2 border border-secondary text-secondary font-mono text-xs uppercase tracking-widest hover:border-primary hover:text-primary transition-all">
+    Download Resume
+  </button>
+  <a href="mailto:talarisrinivas201067@gmail.com"
+     class="px-5 py-2 border border-primary font-mono text-xs uppercase tracking-widest bg-primary text-on-primary hover:bg-transparent hover:text-primary transition-all"
+     (click)="menuOpen = false">
+    Hire Me
+  </a>
+</div>

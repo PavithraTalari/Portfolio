@@ -1,0 +1,50 @@
+<section id="about" class="px-5 md:px-16 py-12 bg-surface section-reveal">
+  <div class="section-shell">
+    <!-- Section Header -->
+    <div class="flex items-center gap-3 mb-8 md:mb-10">
+      <h2 class="text-headline-md text-primary font-bold">About Me</h2>
+      <div class="h-px flex-1 bg-surface-variant"></div>
+      <span class="font-mono text-xs text-secondary uppercase tracking-widest">Credentials</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <!-- Left: Section Head & Visual -->
+      <div class="md:col-span-4 flex flex-col gap-5 md:gap-6">
+        <h2 class="text-2xl md:text-[2rem] leading-tight text-primary font-bold">
+          Bridging great design and robust engineering.
+        </h2>
+
+        <!-- Placeholder Profile Block -->
+        <div class="w-full aspect-[4/5] border border-surface-variant overflow-hidden bg-surface-container group shadow-sm">
+          <img src="../../../assets/images/photo2.jpeg"
+               alt="Talari Srinivas"
+               class="w-full h-full object-cover opacity-90 transition-all duration-500">
+        </div>
+      </div>
+
+      <!-- Right: Bio & Metrics -->
+      <div class="md:col-span-8 md:pl-4 lg:pl-8 flex flex-col justify-center">
+        <div class="space-y-4 md:space-y-5 text-base md:text-lg text-on-surface-variant leading-relaxed  md:mb-7">
+          <p>
+            Hello, I'm <strong class="text-primary font-semibold">Talari Pavithra</strong>. I am a passionate Web Developer with a strong focus on Python, Java, Angular, and Django. With a background in IT, I strive to create impactful and visually stunning software solutions that leave a lasting impression.
+          </p>
+          <p>
+            I enjoy solving complex problems, building scalable architectures, and collaborating with teams to bring ideas to life. Whether I'm building interactive coding platforms or job search portals, my goal is always to deliver software that is both elegant on the outside and structurally solid on the inside.
+          </p>
+        </div>
+
+        <!-- Why Hire Me -->
+        <!-- Why Hire Me -->
+<div class="border border-purple-300 bg-purple-50 p-5 md:p-6 shadow-sm">
+  <div class="font-mono text-xs uppercase tracking-widest text-purple-900 mb-5 font-bold border-b border-purple-300 pb-2">Why Hire Me</div>
+  <ul class="space-y-4">
+    <li *ngFor="let point of whyHire" class="flex items-start gap-3">
+      <span class="material-symbols-outlined text-purple-700 text-sm mt-0.5">check_circle</span>
+      <span class="text-sm md:text-base text-purple-900 flex-1 leading-relaxed">{{ point }}</span>
+    </li>
+  </ul>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
